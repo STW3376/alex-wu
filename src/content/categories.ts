@@ -12,7 +12,7 @@ export type CategoryMeta = {
 export const categories: CategoryMeta[] = [
   {
     slug: "drawings",
-    label: "Drawings",
+    label: "artikaka",
     phrase: "On paper.",
     invitation: "Three drawings are on the wall.",
     accent: "gold",
@@ -20,7 +20,7 @@ export const categories: CategoryMeta[] = [
   },
   {
     slug: "animations",
-    label: "Animations",
+    label: "animakaka",
     phrase: "Pictures that move.",
     invitation: "The first film is already on the wall.",
     accent: "gold",
@@ -28,12 +28,13 @@ export const categories: CategoryMeta[] = [
   },
   {
     slug: "music",
-    label: "Music",
+    label: "musikaka",
     phrase: "Songs and sounds.",
     invitation: "Listen in when a new track is ready.",
     accent: "teal",
     variant: "time",
   },
+  /**
   {
     slug: "comics",
     label: "Comics",
@@ -42,14 +43,16 @@ export const categories: CategoryMeta[] = [
     accent: "indigo",
     variant: "paper",
   },
+  */
   {
     slug: "inventions",
-    label: "Inventions",
+    label: "iKakas",
     phrase: "Ideas built into things.",
     invitation: "Machines and half-wild ideas belong on this shelf.",
     accent: "forest",
     variant: "photo",
   },
+  /**
   {
     slug: "crafts",
     label: "Crafts",
@@ -58,9 +61,10 @@ export const categories: CategoryMeta[] = [
     accent: "rose",
     variant: "photo",
   },
+  */
   {
     slug: "photography",
-    label: "Photography",
+    label: "fotokaka",
     phrase: "Taken, not drawn.",
     invitation: "Photographs will live here — frames and light, not paper scans.",
     accent: "seal",

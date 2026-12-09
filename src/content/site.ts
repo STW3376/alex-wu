@@ -4,8 +4,8 @@ export const site = {
   description:
     "Drawings, animations, music, comics, inventions, crafts, photography, and games by Alex Wu.",
   about:
-    "A paper studio for the things Alex makes. New work shows up when it is ready. Nothing here is a contest.",
-  contact: "Want to say hi? Ask a parent to reach out.",
-  emptyTitle: "Nothing here yet — check back soon",
-  emptyBody: "This shelf is waiting for a real piece.",
+    "uh hi websit come here and looky at my poopdingus shenanigans yes yes gok gok pigeon hulala",
+  contact: "fricky pupu",
+  emptyTitle: "no facky facky yu",
+  emptyBody: "what if there were a thing here",
 };

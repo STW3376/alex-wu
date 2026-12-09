@@ -2,39 +2,40 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { CheeseButton } from "@/components/cheese-button";
 
 const bubbles = [
   {
     href: "/music",
-    label: "musics",
+    label: "musicos",
     name: "Music",
     area: "area-musics",
     path: "M100 10C146 6 186 30 188 64C190 100 152 116 100 114C46 116 12 98 14 62C16 26 54 8 100 10Z",
   },
   {
     href: "/about",
-    label: "ME",
+    label: "MEs",
     name: "About",
     area: "area-me",
     path: "M102 12C150 8 184 34 186 66C188 102 148 118 98 116C50 118 14 96 16 60C18 28 56 10 102 12Z",
   },
   {
     href: "/animations",
-    label: "animation",
+    label: "animatationings",
     name: "Animations",
     area: "area-animation",
     path: "M100 14C152 8 190 36 188 68C186 104 146 118 100 116C48 120 8 98 12 60C16 24 52 12 100 14Z",
   },
   {
     href: "/drawings",
-    label: "arts",
+    label: "artings",
     name: "Drawings",
     area: "area-arts",
     path: "M98 8C144 4 184 28 186 62C188 98 150 114 100 112C48 114 10 94 14 58C18 22 54 6 98 8Z",
   },
   {
     href: "/games",
-    label: "games",
+    label: "gaem",
     name: "Games",
     area: "area-games",
     path: "M104 12C148 6 188 32 186 66C184 102 146 118 98 116C52 118 12 96 16 62C20 28 58 10 104 12Z",
@@ -65,11 +66,23 @@ export function HomeSketch() {
           </span>
         </Link>
       ))}
+      <div className="wig-wrap">
+        <a
+          href="https://www.youtube.com/watch?v=PIOQWIvdUoM"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Wig: watch the video"
+          className="wig-link"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/wig.webp" alt="" className="wig-svg" />
+        </a>
+        <Link href="/animations" className="wig-label font-display">
+          animatationings
+        </Link>
+      </div>
       <div className="area-face">
-        <div className="face-lockup">
-          <SmileyFace />
-          <WavingHand />
-        </div>
+        <CheeseButton />
       </div>
       <StickDoodle />
     </div>

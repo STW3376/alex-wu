@@ -1,4 +1,5 @@
 export function SealMark({ className = "h-8 w-12" }: { className?: string }) {
+  /**
   return (
     <svg
       viewBox="0 0 72 40"
@@ -19,4 +20,6 @@ export function SealMark({ className = "h-8 w-12" }: { className?: string }) {
       />
     </svg>
   );
+   */
+  return null;
 }

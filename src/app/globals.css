@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4efe2;
+  --paper: #1c1c1c;
   --paper-deep: #e8dfc8;
   --paper-dark: #d7c9aa;
-  --ink: #161310;
-  --ink-soft: #5c564c;
+  --ink: #f6f6f6;
+  --ink-soft: #bdbdbd;
   --rule: #d4c6ab;
   --gold: #d4a017;
   --seal: #a7b0b4;
@@ -68,7 +68,7 @@ body::before {
 }
 
 .font-display {
-  font-family: var(--font-gochi), ui-rounded, cursive;
+  font-family: var(--font-arial), ui-rounded, cursive;
   letter-spacing: 0.01em;
   line-height: 0.95;
 }
@@ -193,7 +193,64 @@ body:has(.home-stage) .site-nav a {
 .area-animation { grid-area: animation; }
 .area-face { grid-area: face; }
 .area-arts { grid-area: arts; }
+
+/* a wig on the animation bubble; same box as the bubble so it can sit on its corner */
+.wig-wrap {
+  grid-area: animation;
+  align-self: end;
+  position: relative;
+  z-index: 3;
+  width: min(92%, 22svh);
+  max-width: 100%;
+  aspect-ratio: 200 / 124;
+  transform: rotate(4deg);
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.wig-label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding-inline: 12%;
+  text-align: center;
+  font-size: clamp(0.95rem, 17cqi, 1.85rem);
+  line-height: 0.9;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.wig-label::after {
+  content: "";
+  position: absolute;
+  inset: 30% 6%;
+  pointer-events: auto;
+}
+
+.area-animation .home-bubble-ink span {
+  visibility: hidden;
+}
+
+.wig-link {
+  position: absolute;
+  top: -18%;
+  left: -12%;
+  width: 124%;
+  height: 156%;
+  pointer-events: auto;
+}
+
+.wig-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .area-games { grid-area: games; }
+.area-inventions { grid-area: inventions; }
 
 .home-bubble {
   position: relative;
@@ -217,7 +274,8 @@ body:has(.home-stage) .site-nav a {
 }
 
 .area-arts,
-.area-games {
+.area-games,
+.area-inventions {
   align-self: start;
 }
 
@@ -226,6 +284,7 @@ body:has(.home-stage) .site-nav a {
 .area-animation { transform: rotate(4deg); }
 .area-arts { transform: rotate(-4deg); }
 .area-games { transform: rotate(2deg); }
+.area-inventions { transform: rotate(-3deg); }
 
 .home-bubble-ink {
   position: relative;
@@ -337,7 +396,8 @@ body:has(.home-stage) .site-nav a {
   }
 
   .home-bubble,
-  .area-animation {
+  .area-animation,
+  .wig-wrap {
     width: min(90%, 26svh);
   }
 
