@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { canPublishChaos } from "@/lib/chaos-access";
-import { saveWorkFiles } from "@/lib/storage";
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
 
 export const runtime = "nodejs";
 
@@ -38,8 +39,12 @@ export async function POST(request: Request) {
     if (!file) {
       return NextResponse.json({ error: "No image." }, { status: 400 });
     }
-    const [src] = await saveWorkFiles([file]);
-    return NextResponse.json({ src });
+    // Stored in public/chaos (committed with the site) so the published board ships with it.
+    const dir = path.join(process.cwd(), "public", "chaos");
+    await mkdir(dir, { recursive: true });
+    const name = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${file.name.replace(/[^a-zA-Z0-9._-]+/g, "-")}`;
+    await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
+    return NextResponse.json({ src: `/chaos/${name}` });
   } catch (error) {
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Upload failed." },

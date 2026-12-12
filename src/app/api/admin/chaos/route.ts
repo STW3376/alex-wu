@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
     const it = raw as Record<string, unknown>;
     if (
       typeof it?.src !== "string" ||
-      !/^(https?:\/\/|\/uploads\/)/.test(it.src) ||
+      !/^(https?:\/\/|\/chaos\/)/.test(it.src) ||
       !num(it.x) ||
       !num(it.y) ||
       !num(it.w)
