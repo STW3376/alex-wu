@@ -1,7 +1,9 @@
 import { asc, desc, eq } from "drizzle-orm";
 import { featuredSlug } from "@/content/catalog";
 import { getDb } from "./index";
-import { type Category, type NewWork, works } from "./schema";
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { type Category, type ChaosItem, type NewWork, works } from "./schema";
 
 export async function listWorks() {
   const db = getDb();
@@ -119,4 +121,27 @@ export async function upsertWorkBySlug(values: NewWork) {
 
 export async function getFeaturedWork() {
   return getWorkBySlug(featuredSlug);
+}
+
+// The published chaos board lives in src/content/chaos-canvas.json (committed with the site),
+// so no database is needed. Saving only works when the site runs on your own computer.
+const CANVAS_FILE = path.join(process.cwd(), "src", "content", "chaos-canvas.json");
+
+export async function getChaosItems(): Promise<ChaosItem[]> {
+  try {
+    if (process.env.NODE_ENV !== "production") {
+      return JSON.parse(await readFile(CANVAS_FILE, "utf8")) as ChaosItem[];
+    }
+    return (await import("@/content/chaos-canvas.json")).default as ChaosItem[];
+  } catch (error) {
+    console.error("Failed to read chaos canvas", error);
+    return [];
+  }
+}
+
+export async function saveChaosItems(items: ChaosItem[]) {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Publishing only works on your own computer.");
+  }
+  await writeFile(CANVAS_FILE, JSON.stringify(items, null, 2) + "\n");
 }

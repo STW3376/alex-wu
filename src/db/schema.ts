@@ -63,6 +63,8 @@ export const works = pgTable(
   ],
 );
 
+export type ChaosItem = { src: string; x: number; y: number; w: number };
+
 export type Work = typeof works.$inferSelect;
 export type NewWork = typeof works.$inferInsert;
 export type AdminUser = typeof adminUsers.$inferSelect;

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { ChaosButton } from "@/components/chaos-button";
 import { CheeseButton } from "@/components/cheese-button";
 
 const bubbles = [
@@ -83,6 +84,9 @@ export function HomeSketch() {
       </div>
       <div className="area-face">
         <CheeseButton />
+      </div>
+      <div className="area-chaos">
+        <ChaosButton />
       </div>
       <StickDoodle />
     </div>

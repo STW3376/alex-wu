@@ -185,13 +185,14 @@ body:has(.home-stage) .site-nav a {
   grid-template-areas:
     "musics me animation"
     "face face face"
-    "arts games .";
+    "arts games chaos";
 }
 
 .area-musics { grid-area: musics; }
 .area-me { grid-area: me; }
 .area-animation { grid-area: animation; }
 .area-face { grid-area: face; }
+.area-chaos { grid-area: chaos; align-self: start; }
 .area-arts { grid-area: arts; }
 
 /* a wig on the animation bubble; same box as the bubble so it can sit on its corner */
