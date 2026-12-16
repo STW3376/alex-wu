@@ -25,6 +25,14 @@ export function ChaosButton() {
 
   // The published board is the starting point for everyone; positions are stored as
   // fractions of the screen so it fits any window.
+  // tell the site music to step aside while this overlay (which has its own audio) is open
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("overlay-audio", { detail: open }));
+    return () => {
+      window.dispatchEvent(new CustomEvent("overlay-audio", { detail: false }));
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open || loaded.current) return;
     loaded.current = true;

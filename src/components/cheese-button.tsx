@@ -17,6 +17,14 @@ export function CheeseButton() {
   const [spot, setSpot] = useState({ x: 0, y: 0, size: 10 });
 
   // The whole screen goes black first, then the game fades in.
+  // tell the site music to step aside while this overlay (which has its own audio) is open
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("overlay-audio", { detail: open }));
+    return () => {
+      window.dispatchEvent(new CustomEvent("overlay-audio", { detail: false }));
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open) {
       setRevealed(false);
