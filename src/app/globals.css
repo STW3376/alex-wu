@@ -192,6 +192,15 @@ body:has(.home-stage) .site-nav a {
 .area-me { grid-area: me; }
 .area-animation { grid-area: animation; }
 .area-face { grid-area: face; }
+/* settings gear: left-aligned, under the musicos row */
+.area-settings {
+  grid-area: face;
+  align-self: start;
+  justify-self: start;
+  margin-top: 0.6rem;
+  margin-left: 0;
+  z-index: 5;
+}
 .area-chaos { grid-area: chaos; align-self: start; }
 .area-arts { grid-area: arts; }
 

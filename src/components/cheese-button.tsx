@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-const GAME_ORIGIN = "https://shamblashini.github.io";
-const GAME_URL = `${GAME_ORIGIN}/roaring-knight-web/`;
+// The game is served from this site (public/roaring-knight) so we can press its BEGIN key for the player.
+const GAME_URL = "/roaring-knight/index.html";
 
 export function CheeseButton() {
   const [open, setOpen] = useState(false);
@@ -13,6 +13,7 @@ export function CheeseButton() {
   const [video, setVideo] = useState(false);
   const [cut, setCut] = useState(false);
   const jingle = useRef<HTMLAudioElement | null>(null);
+  const frame = useRef<HTMLIFrameElement | null>(null);
   const [spot, setSpot] = useState({ x: 0, y: 0, size: 10 });
 
   // The whole screen goes black first, then the game fades in.
@@ -46,12 +47,27 @@ export function CheeseButton() {
     };
   }, [open]);
 
+  // Skip the title screen: once the slash video is over, press Z (BEGIN) in the game for the player.
+  useEffect(() => {
+    if (!revealed) return;
+    const win = frame.current?.contentWindow;
+    const target = win?.document.getElementById("screen") ?? win?.document;
+    if (!win || !target) return;
+    const key = (type: string) =>
+      target.dispatchEvent(
+        new (win as Window & typeof globalThis).KeyboardEvent(type, { key: "z", code: "KeyZ", keyCode: 90, which: 90, bubbles: true }),
+      );
+    key("keydown");
+    const up = setTimeout(() => key("keyup"), 100);
+    return () => clearTimeout(up);
+  }, [revealed]);
+
   useEffect(() => {
     if (!open) return;
     // The game closes the overlay by posting { type: "roaring-knight:end" }
     // when the player wins or dies.
     const onMessage = (e: MessageEvent) => {
-      if (e.origin !== GAME_ORIGIN) return;
+      if (e.origin !== window.location.origin) return;
       if (e.data?.type === "roaring-knight:end") setOpen(false);
     };
     window.addEventListener("message", onMessage);
@@ -187,6 +203,7 @@ export function CheeseButton() {
             </div>
           )}
           <iframe
+            ref={frame}
             src={GAME_URL}
             title="Roaring Knight"
             allow="fullscreen; autoplay; gamepad"

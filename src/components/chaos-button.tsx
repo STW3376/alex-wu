@@ -8,6 +8,7 @@ type Item = { id: number; src: string; x: number; y: number; w: number };
 
 export function ChaosButton() {
   const [open, setOpen] = useState(false);
+  const [music, setMusic] = useState(true); // set from the "settingsings" toggle; on by default
   const [items, setItems] = useState<Item[]>([]);
   const [selected, setSelected] = useState<number[]>([]);
   const [box, setBox] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
@@ -223,7 +224,10 @@ export function ChaosButton() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setMusic(localStorage.getItem("music") !== "off");
+          setOpen(true);
+        }}
         className="font-display"
         style={{
           cursor: "pointer",
@@ -287,6 +291,8 @@ export function ChaosButton() {
             >
               ✕
             </button>
+            {music && (
+              <>
             {/* audio only: invisible players; they start on open, loop, and stop when the board closes */}
             {["GWf9_qSrnOM", "Z01Tsgwe2dQ", "y0Yc_Y0UEWE"].map((v) => (
               <iframe
@@ -300,6 +306,8 @@ export function ChaosButton() {
               />
             ))}
             <audio src="/chaos.mp3" autoPlay loop />
+              </>
+            )}
             {items.length === 0 && (
               <p className="font-display" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", fontSize: "2rem", pointerEvents: "none", margin: 0 }}>
                 drop images or gifs here

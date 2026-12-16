@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Gochi_Hand, IBM_Plex_Sans } from "next/font/google";
+import { Jumpscare } from "@/components/jumpscare";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { site } from "@/content/site";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
         </div>
         <SiteFooter />
+        <Jumpscare />
       </body>
     </html>
   );
